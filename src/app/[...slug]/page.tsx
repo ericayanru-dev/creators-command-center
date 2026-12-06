@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import { useParams } from 'next/navigation';
+import { useParams } from "next/navigation";
 import {
   AboutPage,
   ContactPage,
@@ -11,8 +11,8 @@ import {
   PrivacyPage,
   RefundsPage,
   TermsPage,
-} from '@/public';
-import { UnknownRouteRedirect } from '@/components/providers/UnknownRouteRedirect';
+} from "../public";
+import { UnknownRouteRedirect } from "@/components/providers/UnknownRouteRedirect";
 
 const publicPages = {
   about: AboutPage,
@@ -29,9 +29,10 @@ const publicPages = {
 export default function PublicOrUnknownPage() {
   const params = useParams<{ slug: string[] }>();
   const slug = params.slug?.length === 1 ? params.slug[0] : undefined;
-  const Page = slug && Object.hasOwn(publicPages, slug)
-    ? publicPages[slug as keyof typeof publicPages]
-    : undefined;
+  const Page =
+    slug && Object.hasOwn(publicPages, slug)
+      ? publicPages[slug as keyof typeof publicPages]
+      : undefined;
 
   return Page ? <Page /> : <UnknownRouteRedirect />;
 }
