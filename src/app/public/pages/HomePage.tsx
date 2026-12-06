@@ -16,7 +16,7 @@ import {
 import { SUPPORTED_PLATFORMS, PLATFORMS_CONFIG } from "@/lib/constants/platforms";
 import { UI_CLASSES } from "@/lib/constants/theme";
 import { useAuth } from "@/hooks/useAuth";
-import { PublicLayout } from '@/public';
+import { PublicLayout } from "@/public/components/PublicLayout";
 
 
 export const HomePage: React.FC = () => {

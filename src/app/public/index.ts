@@ -8,3 +8,8 @@ export { PrivacyPage } from './pages/PrivacyPage';
 export { TermsPage } from './pages/TermsPage';
 export { RefundsPage } from './pages/RefundsPage';
 export { CookiesPage } from './pages/CookiesPage';
+export { HomePage } from './pages/HomePage';
+export { LoginPage } from './pages/LoginPage';
+export { SignupPage } from './pages/SignupPage';
+export { ResetPasswordPage } from './pages/ResetPasswordPage';
+export { ForgotPasswordPage } from './pages/ForgotPasswordPage';

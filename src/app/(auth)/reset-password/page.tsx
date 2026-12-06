@@ -1,4 +1,4 @@
-import { ResetPasswordPage } from "@/features/auth/pages/ResetPasswordPage";
+import { ResetPasswordPage } from "@/public/pages/ResetPasswordPage";
 import { GuestOnly } from "@/components/providers/RouteGuards";
 
 export default function Page() {

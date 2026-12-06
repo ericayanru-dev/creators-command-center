@@ -1,4 +1,4 @@
-import { LoginPage } from "@/features/auth/pages/LoginPage";
+import { LoginPage } from "@/public/pages/LoginPage";
 import { GuestOnly } from "@/components/providers/RouteGuards";
 
 export default function Page() {

@@ -1,22 +1,22 @@
 "use client";
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState } from "react";
 import { useNavigate } from "@/lib/navigation";
-import { Publication, Content } from '@/types';
-import { PublishingService } from '@/lib/services/publishing/publishingService';
-import { ContentService } from '@/lib/services/content/contentService';
-import { LoadingState } from '@/components/shared/LoadingState';
-import { useToast } from '@/components/shared/Toast';
-import { useAuth } from '@/hooks/useAuth';
-import { getUserTimezone } from '@/lib/utils/timezone';
+import { Publication, Content } from "@/types";
+import { PublishingService } from "@/lib/services/publishing/publishingService";
+import { ContentService } from "@/lib/services/content/contentService";
+import { LoadingState } from "@/components/shared/LoadingState";
+import { useToast } from "@/components/shared/Toast";
+import { useAuth } from "@/hooks/useAuth";
+import { getUserTimezone } from "@/lib/utils/timezone";
 
 // Subcomponents
-import { CalendarHeader } from '@/features/calendar/components/CalendarHeader';
-import { CalendarGrid } from '@/features/calendar/components/CalendarGrid';
-import { CalendarDayDetailModal } from '@/features/calendar/components/CalendarDayDetailModal';
-import { CalendarRescheduleModal } from '@/features/calendar/components/CalendarRescheduleModal';
-import { CancelPublicationModal } from '@/features/publishing/components/CancelPublicationModal';
-import { ComingSoonModal, ComingSoonFeatureType } from '@/components/shared/ComingSoonModal';
+import { CalendarHeader } from "@/features/calendar/components/CalendarHeader";
+import { CalendarGrid } from "@/features/calendar/components/CalendarGrid";
+import { CalendarDayDetailModal } from "@/features/calendar/components/CalendarDayDetailModal";
+import { CalendarRescheduleModal } from "@/features/calendar/components/CalendarRescheduleModal";
+import { CancelPublicationModal } from "@/features/publishing/components/CancelPublicationModal";
+import { ComingSoonModal, ComingSoonFeatureType } from "@/components/shared/ComingSoonModal";
 
 export const CalendarPage: React.FC = () => {
   const navigate = useNavigate();
@@ -52,7 +52,7 @@ export const CalendarPage: React.FC = () => {
       setPublications(pubs);
       setContentList(content);
     } catch {
-      toast('Failed to load calendar events', 'error');
+      toast("Failed to load calendar events", "error");
     } finally {
       setIsLoading(false);
     }
@@ -82,12 +82,12 @@ export const CalendarPage: React.FC = () => {
     setIsRescheduling(true);
     try {
       await PublishingService.reschedulePublication(pubId, newDateTimeIso, userTimezone);
-      toast('Publication release rescheduled', 'success');
+      toast("Publication release rescheduled", "success");
       setSelectedPubToReschedule(null);
       loadData();
     } catch (error: unknown) {
-      const msg = error instanceof Error ? error.message : 'Failed to reschedule';
-      toast(msg, 'error');
+      const msg = error instanceof Error ? error.message : "Failed to reschedule";
+      toast(msg, "error");
     } finally {
       setIsRescheduling(false);
     }
@@ -98,12 +98,12 @@ export const CalendarPage: React.FC = () => {
     setIsCancelling(true);
     try {
       await PublishingService.cancelScheduledPublication(selectedPubToCancel.id);
-      toast(`Scheduled release cancelled for ${selectedPubToCancel.platform}`, 'success');
+      toast(`Scheduled release cancelled for ${selectedPubToCancel.platform}`, "success");
       setSelectedPubToCancel(null);
       loadData();
     } catch (error: unknown) {
-      const msg = error instanceof Error ? error.message : 'Failed to cancel publication';
-      toast(msg, 'error');
+      const msg = error instanceof Error ? error.message : "Failed to cancel publication";
+      toast(msg, "error");
     } finally {
       setIsCancelling(false);
     }
@@ -117,10 +117,10 @@ export const CalendarPage: React.FC = () => {
         onPrevMonth={handlePrevMonth}
         onNextMonth={handleNextMonth}
         onToday={handleToday}
-        onNewPublish={() => navigate('/publishing')}
+        onNewPublish={() => navigate("/publishing")}
         timezone={userTimezone}
-        onOpenCalendarSync={() => setComingSoonFeature('calendar_sync')}
-        onOpenCampaigns={() => setComingSoonFeature('campaigns')}
+        onOpenCalendarSync={() => setComingSoonFeature("calendar_sync")}
+        onOpenCampaigns={() => setComingSoonFeature("campaigns")}
       />
 
       {/* Main Calendar Month Grid */}
