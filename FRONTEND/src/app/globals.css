@@ -1,0 +1,200 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-k360-display: 'Sora', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-k360-body: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  /* ==========================================================================
+     Kreators360 Official UI Design System Color Palette (CCC-17 v2.4)
+     ========================================================================== */
+
+  /* Primary Blue System */
+  --color-k360-navy: #03055E;
+  --color-k360-navy-hover: #020340;
+  --color-k360-blue: #38B6FF;
+  --color-k360-light-blue: #B0E9F4;
+  --color-k360-azure: #F3F7F8;
+
+  /* Green System (Semantic: Success, Growth, Progress, Completion) */
+  --color-k360-green-dark: #144A4E;
+  --color-k360-green: #0A7871;
+  --color-k360-green-light: #52CBB8;
+  --color-k360-turquoise: #E1FFFA;
+
+  /* Red System (Semantic: Danger, Destructive, Errors, Failures) */
+  --color-k360-red-dark: #811412;
+  --color-k360-red: #B22624;
+  --color-k360-red-light: #FFF5F4;
+
+  /* Warning System (Semantic: Attention, Pending, Recoverable Issues) */
+  --color-k360-warning: #B7791F;
+  --color-k360-warning-bg: #FFF8E7;
+
+  /* Neutral System */
+  --color-k360-obsidian: #030712;
+  --color-k360-ink: #0F172A;
+  --color-k360-slate: #475569;
+  --color-k360-muted: #64748B;
+  --color-k360-border: #E2E8F0;
+  --color-k360-border-strong: #CBD5E1;
+  --color-k360-surface: #F8FAFC;
+  --color-k360-white: #FFFFFF;
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+/* ============================================================================
+   Kreators360 Public Website — Prisma-Inspired Eclipse Architecture
+   Grounded Strictly in CCC-17 UI Design System v2.4 Colors
+   (Isolated strictly to .k360-public so authenticated app styles remain intact)
+   ============================================================================ */
+
+.k360-public {
+  font-family: var(--font-k360-body);
+  color: var(--color-k360-white);
+  background-color: var(--color-k360-obsidian);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.k360-public .k360-display {
+  font-family: var(--font-k360-display);
+  font-optical-sizing: auto;
+  text-wrap: balance;
+}
+
+/* Elevated dark bento surface (Prisma-style 1px hairline border + subtle depth) */
+.k360-card-dark {
+  background: linear-gradient(
+    180deg,
+    rgba(15, 23, 42, 0.72) 0%,
+    rgba(3, 7, 18, 0.92) 100%
+  );
+  border: 1px solid rgba(176, 233, 244, 0.12);
+  box-shadow:
+    0px 1px 0px 0px rgba(176, 233, 244, 0.08) inset,
+    0px 24px 48px -20px rgba(3, 7, 18, 0.75);
+}
+
+.k360-card-dark-interactive {
+  background: linear-gradient(
+    180deg,
+    rgba(15, 23, 42, 0.72) 0%,
+    rgba(3, 7, 18, 0.94) 100%
+  );
+  border: 1px solid rgba(176, 233, 244, 0.12);
+  transition: border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.k360-card-dark-interactive:hover {
+  border-color: rgba(56, 182, 255, 0.42);
+}
+
+.k360-shadow-sm {
+  box-shadow: 0px 2px 6px 0px rgba(3, 5, 94, 0.08);
+}
+
+.k360-shadow-card {
+  box-shadow:
+    0px 1px 2px 0px rgba(15, 23, 42, 0.05),
+    0px 12px 32px -12px rgba(3, 5, 94, 0.1);
+}
+
+.k360-shadow-showcase {
+  box-shadow:
+    0px 32px 80px -20px rgba(3, 7, 18, 0.85),
+    0px 0px 0px 1px rgba(176, 233, 244, 0.12),
+    0px 8px 32px -8px rgba(3, 5, 94, 0.55);
+}
+
+.k360-shadow-navy {
+  box-shadow:
+    0px 10px 28px -8px rgba(3, 5, 94, 0.55),
+    0px 0px 0px 1px rgba(56, 182, 255, 0.25);
+}
+
+/* Prisma-inspired -16deg Blue Prism Ray (State & Focal Accent Only) */
+.k360-prism-ray {
+  background: linear-gradient(
+    -16deg,
+    rgba(3, 5, 94, 0) 12%,
+    rgba(3, 5, 94, 0.85) 38%,
+    rgba(56, 182, 255, 0.42) 52%,
+    rgba(176, 233, 244, 0.22) 64%,
+    rgba(3, 7, 18, 0) 84%
+  );
+}
+
+/* Signature -16deg Blue Spectrum Hairline (Active borders & top edges) */
+.k360-spectrum-line {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--color-k360-navy) 18%,
+    var(--color-k360-blue) 50%,
+    var(--color-k360-light-blue) 80%,
+    transparent 100%
+  );
+}
+
+/* Subtle Architectural Grid Lines */
+.k360-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(176, 233, 244, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(176, 233, 244, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.k360-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(3, 5, 94, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(3, 5, 94, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Tactile Micro-Grain Overlay (Eliminates flat digital gradients) */
+.k360-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* Official Palette Headline Gradient (White -> Light Blue -> Middle Blue) */
+.k360-text-gradient {
+  background: linear-gradient(
+    100deg,
+    var(--color-k360-white) 10%,
+    var(--color-k360-light-blue) 58%,
+    var(--color-k360-blue) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Luminous glass surface for layered dark-mode compositions */
+.k360-glass-dark {
+  background: linear-gradient(
+    155deg,
+    rgba(15, 23, 42, 0.85) 0%,
+    rgba(3, 7, 18, 0.96) 100%
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(176, 233, 244, 0.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k360-public *,
+  .k360-public *::before,
+  .k360-public *::after {
+    scroll-behavior: auto !important;
+  }
+}
